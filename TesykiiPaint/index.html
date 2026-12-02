@@ -1,1 +1,38 @@
-a
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to Download...</title>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const path = window.location.pathname;
+            const folder = '/tesykiipaint/'; // lowercase for case-insensitive matching
+            
+            // Check if the URL contains the folder path
+            if (path.toLowerCase().includes(folder)) {
+                // Extract everything after '/TesykiiPaint/'
+                const index = path.toLowerCase().indexOf(folder) + folder.length;
+                let fileName = path.substring(index);
+                
+                // Remove any trailing slashes
+                fileName = fileName.replace(/\/$/, "");
+                
+                // Ensure there is a file name and it's not just the index page itself
+                if (fileName && fileName.toLowerCase() !== 'index.html') {
+                    const baseUrl = 'https://github.com/lucaslovestacos/Tesykii_Paint/releases/download/release/';
+                    
+                    // Perform the redirect
+                    window.location.replace(baseUrl + fileName);
+                } else {
+                    // Fallback if they just visit the root folder
+                    document.body.innerHTML = "<h2>Tesykii Paint</h2><p>Please specify a file to download (e.g., /TesykiiPaint/filename.zip).</p>";
+                }
+            }
+        });
+    </script>
+</head>
+<body>
+    <p style="font-family: sans-serif; text-align: center; margin-top: 50px;">Redirecting to download...</p>
+</body>
+</html>
